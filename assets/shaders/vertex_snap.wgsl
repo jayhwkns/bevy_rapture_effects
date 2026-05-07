@@ -18,15 +18,21 @@ fn vertex(in: Vertex) -> VertexOutput {
 
     var world_from_local = mesh_functions::get_world_from_local(in.instance_index);
 
-    out.world_position = mesh_functions::mesh_position_local_to_world(world_from_local, vec4<f32>(in.position, 1.0));
+    var world_pos = mesh_functions::mesh_position_local_to_world(world_from_local, vec4<f32>(in.position, 1.0));
 
     // Snap vertex position to a grid of 1/multiplier units.
-    out.world_position *= settings.multiplier;
-    out.world_position = floor(out.world_position);
-    out.world_position /= settings.multiplier;
+    world_pos *= settings.multiplier;
+    world_pos = floor(world_pos);
+    world_pos /= settings.multiplier;
 
+    out.world_position = world_pos;
+
+    // Fulfill other attributes
     out.position = position_world_to_clip(out.world_position.xyz);
+    out.world_normal = mesh_functions::mesh_normal_local_to_world(in.normal, in.instance_index);
     out.uv = in.uv;
+    // There's some other fields but idk what they do so I'm gonna keep being
+    // blissfully unaware until its a problem.
 
     return out;
 };

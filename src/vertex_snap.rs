@@ -1,8 +1,9 @@
+//! PSX-Style vertex-snapping, otherwise known as vertex warping.
 use bevy::{
     pbr::MaterialExtension, prelude::*, render::render_resource::AsBindGroup, shader::ShaderRef,
 };
 
-/// Settings for a `MaterialExtendion` that snaps vertices to a grid.
+/// Settings for a `MaterialExtension` that snaps vertices to a grid.
 ///
 /// uniform 100 in Rust -> binding 100 in WGSL
 #[derive(Asset, AsBindGroup, Reflect, Clone)]
