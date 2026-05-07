@@ -9,7 +9,7 @@ use bevy_rapture_effects::prelude::*;
 fn main() {
     App::new()
         .add_plugins((DefaultPlugins, RaptureEffectsPlugin))
-        .add_systems(Startup, setup)
+        .add_systems(Startup, (setup, setup_ui))
         .add_systems(Update, rotate)
         .run();
 }
@@ -24,7 +24,7 @@ fn setup(
         Camera3d::default(),
         Transform::from_translation(Vec3::new(0.0, 0.0, 5.0)).looking_at(Vec3::default(), Vec3::Y),
         Camera {
-            clear_color: Color::WHITE.into(),
+            clear_color: Color::BLACK.into(),
             ..default()
         },
     ));
@@ -39,7 +39,7 @@ fn setup(
                 // unlit: true,
                 ..Default::default()
             },
-            extension: VertexSnapExtension::new(10.0),
+            extension: VertexSnapExtension::default(),
         })),
         Transform::from_xyz(0.0, 0.5, 0.0),
         Rotates,
@@ -50,6 +50,18 @@ fn setup(
         illuminance: 1_000.,
         ..default()
     });
+}
+
+// TODO: toggle and scale effects
+fn setup_ui(mut commands: Commands) {
+    commands.spawn((Node {
+        flex_direction: FlexDirection::Column,
+        position_type: PositionType::Absolute,
+        row_gap: px(6),
+        left: px(12),
+        bottom: px(12),
+        ..Default::default()
+    },));
 }
 
 #[derive(Component)]

@@ -35,3 +35,9 @@ impl MaterialExtension for VertexSnapExtension {
         Self::SHADER_PATH.into()
     }
 }
+
+impl Default for VertexSnapExtension {
+    fn default() -> Self {
+        Self { multiplier: 100.0 }
+    }
+}

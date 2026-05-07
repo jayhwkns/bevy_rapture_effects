@@ -18,6 +18,8 @@ fn vertex(in: Vertex) -> VertexOutput {
 
     var world_from_local = mesh_functions::get_world_from_local(in.instance_index);
 
+    // TODO: I'm not sure what the implications are of the fourth vector component
+    // It may have issues when the multiplier is < 1.
     var world_pos = mesh_functions::mesh_position_local_to_world(world_from_local, vec4<f32>(in.position, 1.0));
 
     // Snap vertex position to a grid of 1/multiplier units.
