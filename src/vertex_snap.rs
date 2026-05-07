@@ -18,8 +18,14 @@ pub struct VertexSnapExtension {
 impl VertexSnapExtension {
     const SHADER_PATH: &str = "shaders/vertex_snap.wgsl";
 
+    /// Creates an instance with multiplier.
+    /// Falls back to 1 when multiplier is 0.
     pub fn new(multiplier: f32) -> Self {
-        Self { multiplier }
+        if multiplier == 0.0 {
+            Self { multiplier: 1.0 }
+        } else {
+            Self { multiplier }
+        }
     }
 }
 

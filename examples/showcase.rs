@@ -36,6 +36,7 @@ fn setup(
             base: StandardMaterial {
                 base_color: RED.into(),
                 opaque_render_method: OpaqueRendererMethod::Forward,
+                // unlit: true,
                 ..Default::default()
             },
             extension: VertexSnapExtension::new(10.0),
